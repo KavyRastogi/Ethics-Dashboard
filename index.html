@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Corporate Ethics — Premium Exam Prep Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -36,16 +36,34 @@ body {
   color: var(--ink);
   font-size: 16px;
   line-height: 1.7;
+  overflow-x: hidden;
 }
+
+/* ─── MOBILE HEADER ─── */
+.mobile-header {
+  display: none;
+  background: var(--navy);
+  color: #fff;
+  padding: 12px 20px;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  border-bottom: 2px solid var(--gold);
+}
+.mobile-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.2rem; color: var(--gold-light); }
+.menu-btn { background: transparent; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
 /* ─── SIDEBAR ─── */
 #sidebar {
   position: fixed; left:0; top:0; bottom:0; width:260px;
   background: var(--navy);
   overflow-y: auto;
-  z-index: 100;
+  z-index: 150;
   display: flex; flex-direction: column;
   border-right: 3px solid var(--gold);
+  transition: transform 0.3s ease;
 }
 
 .sidebar-header {
@@ -77,16 +95,24 @@ body {
   border-left-color: var(--gold);
 }
 .nav-icon { font-size:1rem; width:20px; text-align:center; }
+.close-sidebar-btn { display: none; background: var(--crimson); color: white; border: none; padding: 10px; margin: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+
+/* scroll */
+#sidebar::-webkit-scrollbar { width:4px; }
+#sidebar::-webkit-scrollbar-track { background:transparent; }
+#sidebar::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.2); border-radius:2px; }
 
 /* ─── MAIN CONTENT ─── */
 #main {
   margin-left: 260px;
   min-height: 100vh;
+  transition: margin 0.3s ease;
 }
 
 /* ─── PAGES ─── */
 .page { display:none; padding: 0; }
-.page.active { display:block; }
+.page.active { display:block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ─── TOP BAR ─── */
 .topbar {
@@ -108,7 +134,7 @@ body {
   font-weight:700; letter-spacing:0.05em;
 }
 
-.content-area { padding: 40px 48px 80px; max-width: 1000px; }
+.content-area { padding: 40px 48px 80px; max-width: 1000px; margin: 0 auto; }
 
 /* ─── SECTION HEADERS ─── */
 h1.page-title {
@@ -164,10 +190,10 @@ h4.mini-title {
 .box.highlight { background:var(--highlight); border-color:var(--gold); }
 
 /* ─── TABLES ─── */
-.table-wrap { overflow-x:auto; margin: 20px 0; }
+.table-wrap { overflow-x:auto; margin: 20px 0; border: 1px solid var(--mist); border-radius: 8px; }
 table {
   width:100%; border-collapse:collapse;
-  font-size:0.88rem;
+  font-size:0.88rem; min-width: 600px;
 }
 thead { background: var(--navy); color:#fff; }
 thead th { padding:12px 14px; text-align:left; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; }
@@ -228,7 +254,7 @@ tbody td { padding:11px 14px; border-bottom:1px solid var(--mist); vertical-alig
   padding: 20px 24px;
   display:none;
 }
-.accordion-body.open { display:block; }
+.accordion-body.open { display:block; animation: fadeIn 0.3s; }
 
 /* ─── THEORY PILL TAGS ─── */
 .tag { display:inline-block; background:var(--navy); color:var(--gold-light); padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700; margin:2px; }
@@ -245,6 +271,8 @@ tbody td { padding:11px 14px; border-bottom:1px solid var(--mist); vertical-alig
 .q-mark { font-size:0.72rem; font-weight:700; background:var(--teal); color:#fff; padding:2px 8px; border-radius:10px; margin-right:10px; }
 .q-mark.five { background:var(--gold); }
 .q-mark.ten { background:var(--crimson); }
+.mark-badge { background: var(--crimson); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; margin-right: 8px; }
+.mark-badge.eighteen { background: var(--gold); color: var(--navy); }
 
 /* ─── FLASHCARD ─── */
 .flashcard-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin:20px 0; }
@@ -347,10 +375,6 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
 .two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
 @media(max-width:700px){ .two-col { grid-template-columns:1fr; } }
 
-/* scroll */
-#sidebar::-webkit-scrollbar { width:4px; }
-#sidebar::-webkit-scrollbar-track { background:transparent; }
-#sidebar::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.2); border-radius:2px; }
 
 /* answer template */
 .answer-template { background:var(--paper); border:1px solid var(--mist); border-radius:10px; overflow:hidden; margin:20px 0; }
@@ -358,9 +382,44 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
 .at-body { padding:20px; }
 .at-section { margin:12px 0; padding:10px 14px; border-radius:6px; background:rgba(26,39,68,0.04); border-left:3px solid var(--navy); }
 .at-section strong { display:block; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin-bottom:4px; }
+
+/* ─── RESPONSIVE DESIGN (MOBILE FRIENDLY) ─── */
+@media (max-width: 900px) {
+  .hero-title { font-size: 2.2rem; }
+  h1.page-title { font-size: 2rem; }
+  .content-area, .unit-header, .topbar { padding: 24px; }
+}
+
+@media (max-width: 768px) {
+  .mobile-header { display: flex; }
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  .close-sidebar-btn { display: block; }
+  #main { margin-left: 0; padding-top: 56px; }
+  
+  .topbar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 20px; position: static; }
+  .content-area { padding: 20px 20px 60px; }
+  .hero { padding: 30px 20px; }
+  .unit-header { padding: 24px 20px; }
+  
+  h1.page-title { font-size: 1.8rem; }
+  h2.section-title { font-size: 1.4rem; margin: 30px 0 12px; }
+  .hero-title { font-size: 1.8rem; }
+  
+  .card-grid, .flashcard-grid { grid-template-columns: 1fr; }
+  
+  table { min-width: 100%; } /* Force horizontal scroll for wide tables inside wrap */
+  th, td { font-size: 0.8rem; padding: 8px 10px; }
+}
 </style>
 </head>
 <body>
+
+<!-- MOBILE HEADER -->
+<div class="mobile-header">
+  <div class="mobile-logo">CorpEthics Prep</div>
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+</div>
 
 <!-- SIDEBAR -->
 <nav id="sidebar">
@@ -368,6 +427,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <div class="sidebar-logo">Corporate Ethics<br>Exam Prep Portal</div>
     <div class="sidebar-sub">Premium Study Guide · 2025</div>
   </div>
+  <button class="close-sidebar-btn" onclick="toggleSidebar()">Close Menu ✕</button>
 
   <div class="nav-section">Main</div>
   <div class="nav-item active" onclick="showPage('home')"><span class="nav-icon">🏠</span> Home Dashboard</div>
@@ -398,7 +458,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
   <div class="hero">
     <div class="hero-eyebrow">📚 University Exam Preparation · MBA / BBA / B.Com</div>
     <div class="hero-title">Corporate <span>Ethics</span><br>Master Portal</div>
-    <div class="hero-desc">A comprehensive, exam-oriented learning system covering all four units — from ethical theory to CSR law. Built to help you score maximum marks.</div>
+    <div class="hero-desc">A comprehensive, exam-oriented learning system covering all four units — from ethical theory to CSR law. Built to help you score maximum marks, fully updated with 18-mark frameworks.</div>
   </div>
 
   <div class="content-area">
@@ -408,7 +468,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <h2 class="section-title">📌 Course Overview</h2>
     <p>Corporate Ethics is a multi-disciplinary subject combining <strong>moral philosophy, corporate law, governance, sustainability science, and social responsibility</strong>. It equips future managers to make ethically sound decisions and run businesses that benefit society.</p>
 
-    <div class="box tip"><div class="box-label">🎯 Exam Strategy</div>This course rewards students who can <strong>define, compare, apply, and critically analyse</strong>. Master the definitions first, then learn comparison tables, then apply to Indian contexts. Case studies earn bonus marks in 10/15-mark questions.</div>
+    <div class="box tip"><div class="box-label">🎯 18-Mark Exam Strategy</div>This course rewards students who can <strong>define, compare, apply, and critically analyse</strong>. University exams testing this syllabus often feature hefty 15-to-18 mark analytical questions. To score maximum marks, your answers must blend: <strong>(1) Theoretical Definitions, (2) Legal Provisions (Companies Act, SEBI), (3) International Frameworks (GRI, UNGC), and (4) Real-world Indian Case Studies (Satyam, ITC, Tata).</strong></div>
 
     <h2 class="section-title">🎓 Learning Outcomes</h2>
     <div class="card-grid">
@@ -432,12 +492,12 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
 
     <h2 class="section-title">📦 Syllabus at a Glance</h2>
     <div class="table-wrap"><table>
-      <thead><tr><th>Unit</th><th>Core Topics</th><th>Key Terms</th><th>Exam Weight</th></tr></thead>
+      <thead><tr><th>Unit</th><th>Core Topics Included</th><th>Exam Weight</th></tr></thead>
       <tbody>
-        <tr><td class="td-label">1 – Corporate Ethics</td><td>Theories, HR ethics, Marketing ethics, Dilemmas</td><td>Utilitarianism, Virtue, Egoism, Rights, Care</td><td>~25%</td></tr>
-        <tr><td class="td-label">2 – Corporate Governance</td><td>Board, Code of Ethics, Whistleblower, Committees</td><td>SEBI, CII, OECD, Cadbury, Whistleblower</td><td>~25%</td></tr>
-        <tr><td class="td-label">3 – Sustainable Development</td><td>TBL, GRI, UN Compact, Integrated Reporting</td><td>GRI, TBL, BRSR, SDGs, Integrated Report</td><td>~25%</td></tr>
-        <tr><td class="td-label">4 – CSR</td><td>Definitions, Companies Act 2013, CSR Audit</td><td>Section 135, Schedule VII, Carroll's Pyramid</td><td>~25%</td></tr>
+        <tr><td class="td-label">1. Corporate Ethics</td><td>Utilitarianism (Social Costs/Benefits), Virtue, Teleological, Egoism, Rights/Duties, Care Ethics. HR/Finance/Marketing Ethics. POSH Act.</td><td>~25%</td></tr>
+        <tr><td class="td-label">2. Corporate Governance</td><td>Board of Directors, Codes of Ethics vs Conduct, Governance Committees, Whistleblower Policy, Anti-Corruption.</td><td>~25%</td></tr>
+        <tr><td class="td-label">3. Sustainable Development</td><td>Government Role, TBL, GRI, UN Global Compact, Sustainability Indices, BRSR India, Integrated Reporting (Listed Entities).</td><td>~25%</td></tr>
+        <tr><td class="td-label">4. CSR</td><td>Definitions, Voluntary Guidelines 2009, Section 135 (Companies Act 2013), CSR Audit, Corporate Citizenship vs Philanthropy.</td><td>~25%</td></tr>
       </tbody>
     </table></div>
 
@@ -489,12 +549,20 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <hr class="divider">
 
     <h2 class="section-title">1.2 Theories of Ethics</h2>
-    <div class="box tip"><div class="box-label">🎯 Exam Tip</div>For 10/15-mark answers on ethics theories, always: (1) Define the theory, (2) Name the philosopher, (3) Give core principle, (4) Apply to business, (5) State criticism. Use comparison tables for 10-mark comparative questions.</div>
+    <div class="box tip"><div class="box-label">🎯 Exam Tip</div>For 10/15/18-mark answers on ethics theories, always: (1) Define the theory, (2) Name the philosopher, (3) Give core principle, (4) Apply to business, (5) State criticism. Use comparison tables for comparative questions.</div>
 
     <h3 class="sub-title">1.2.1 Utilitarianism</h3>
     <div class="box definition"><div class="box-label">📖 Definition</div><strong>Utilitarianism</strong> holds that an action is morally right if it produces the greatest good (happiness/utility) for the greatest number of people. The moral worth of an action is determined solely by its consequences.</div>
 
     <p><strong>Key Philosophers:</strong> Jeremy Bentham (1748–1832) — founder of classical utilitarianism; John Stuart Mill (1806–1873) — refined it into "higher" and "lower" pleasures.</p>
+
+    <h4 class="mini-title">Weighing Social Cost and Benefits</h4>
+    <p>In corporate decision-making, utilitarianism manifests as <strong>Cost-Benefit Analysis (CBA)</strong>.</p>
+    <ul class="styled">
+      <li><strong>Social Costs:</strong> Pollution, worker displacement, health hazards, resource depletion.</li>
+      <li><strong>Social Benefits:</strong> Employment generation, tax revenues, useful products, technological advancement.</li>
+      <li><strong>Example:</strong> A mining company decides whether to open a new plant. The social benefits (jobs, infrastructure) must quantitatively outweigh the social costs (deforestation, displacement). If net utility is positive, the action is deemed ethical under utilitarianism.</li>
+    </ul>
 
     <p><strong>Types:</strong></p>
     <ul class="styled">
@@ -502,9 +570,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       <li><strong>Rule Utilitarianism:</strong> Follow rules that, if generally followed, produce the best outcomes (Mill).</li>
     </ul>
 
-    <div class="box example"><div class="box-label">🏢 Business Application</div>A pharmaceutical company decides whether to withdraw a drug. If the drug helps 10,000 people but harms 100, utilitarian analysis weighs the aggregate benefit. Mandatory seat-belt laws cause inconvenience to millions but save thousands of lives — a utilitarian justification. Cost-benefit analysis in corporate decisions is an application of utilitarian logic.</div>
-
-    <div class="box critical"><div class="box-label">🔍 Critical Analysis</div><strong>Criticisms:</strong> (1) Ignores individual rights — minority may suffer for majority's gain. (2) Difficult to measure and compare utility. (3) Can justify unethical acts if they produce net benefit (e.g., exploitation of workers). (4) Ignores distributional justice.</div>
+    <div class="box critical"><div class="box-label">🔍 Critical Analysis</div><strong>Criticisms:</strong> (1) Ignores individual rights — minority may suffer for majority's gain. (2) Difficult to measure and compare utility or human dignity in monetary terms. (3) Can justify unethical acts if they produce net benefit (e.g., exploitation of workers). (4) Ignores distributional justice.</div>
 
     <h3 class="sub-title">1.2.2 Virtue Ethics</h3>
     <div class="box definition"><div class="box-label">📖 Definition</div><strong>Virtue Ethics</strong> focuses on the character of the moral agent rather than on the consequences of actions or adherence to rules. It asks: "What kind of person should I be?" A virtuous person consistently acts with good character traits (virtues).</div>
@@ -978,7 +1044,15 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       <li>Transparent reporting on sustainability performance.</li>
     </ul>
 
-    <h2 class="section-title">3.2 Triple Bottom Line (TBL)</h2>
+    <h2 class="section-title">3.2 Government Role in Improving Sustainability Reporting</h2>
+    <div class="box highlight"><div class="box-label">⭐ Key Focus Area</div>Governments are shifting sustainability reporting from voluntary to mandatory to ensure data comparability and combat greenwashing.</div>
+    <ul class="styled">
+      <li><strong>Ministry of Corporate Affairs (MCA):</strong> Issued Voluntary Guidelines (2009), National Voluntary Guidelines (2011), and the National Guidelines for Responsible Business Conduct (NGRBC, 2019).</li>
+      <li><strong>SEBI's Mandates:</strong> Progressed from the Business Responsibility Report (BRR) in 2012 to the highly comprehensive <strong>Business Responsibility and Sustainability Report (BRSR)</strong>, made mandatory for the top 1,000 listed companies starting FY 2022-23.</li>
+      <li><strong>Standardization:</strong> Governments act as standard-setters, penalizing non-compliance and providing tax incentives for green reporting.</li>
+    </ul>
+
+    <h2 class="section-title">3.3 Triple Bottom Line (TBL)</h2>
     <div class="box definition"><div class="box-label">📖 Definition</div>The <strong>Triple Bottom Line (TBL)</strong>, coined by John Elkington (1994) in <em>Cannibals with Forks</em>, proposes that companies should measure their performance against three bottom lines: <strong>People, Planet, and Profit</strong> — rather than just financial profit.</div>
 
     <div class="table-wrap"><table>
@@ -997,7 +1071,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
 
     <div class="box critical"><div class="box-label">🔍 Criticism of TBL</div>John Elkington himself issued a "recall" of the TBL concept in 2018, arguing it had been misused as a reporting tool rather than a transformative framework for systemic change. Critics note: (1) No standardised metric to compare P-P-P trade-offs. (2) Can be used for greenwashing. (3) Difficult to aggregate the three dimensions into a single measure.</div>
 
-    <h2 class="section-title">3.3 Global Reporting Initiative (GRI)</h2>
+    <h2 class="section-title">3.4 Global Reporting Initiative (GRI)</h2>
     <div class="box definition"><div class="box-label">📖 Definition</div>The <strong>Global Reporting Initiative (GRI)</strong> is an independent international organisation that provides the world's most widely used framework for sustainability reporting. GRI Standards enable organisations to publicly report their impacts on the economy, environment, and society.</div>
 
     <p><strong>History:</strong> Founded in 1997; GRI Standards first released 2016; latest is GRI Universal Standards (2021, effective January 2023).</p>
@@ -1018,7 +1092,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <h3 class="sub-title">Materiality in GRI Reporting</h3>
     <p><strong>Double Materiality:</strong> GRI Standards require organisations to consider both (1) impacts on the organisation's value (financial materiality) and (2) the organisation's impacts on society and environment (impact materiality). This "double materiality" approach is central to GRI 2021.</p>
 
-    <h2 class="section-title">3.4 UN Global Compact</h2>
+    <h2 class="section-title">3.5 UN Global Compact</h2>
     <div class="box definition"><div class="box-label">📖 Definition</div>The <strong>UN Global Compact</strong> (launched 2000) is a voluntary corporate sustainability initiative — the world's largest — with over 17,000 participating companies across 160+ countries. It asks companies to align strategies and operations with its <strong>Ten Principles</strong> and take actions to advance the <strong>SDGs</strong>.</div>
 
     <div class="table-wrap"><table>
@@ -1042,7 +1116,19 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       <div style="margin-top:8px; color:rgba(255,255,255,0.8);">UN Global Compact domains: <strong>H</strong>uman Rights · <strong>L</strong>abour · <strong>A</strong>nti-Corruption · <strong>E</strong>nvironment (rearranged: HLAE)</div>
     </div>
 
-    <h2 class="section-title">3.5 Sustainability Reporting in India</h2>
+    <h2 class="section-title">3.6 Sustainability Indices</h2>
+    <div class="box definition"><div class="box-label">📖 Definition</div><strong>Sustainability Indices</strong> are stock market indices that evaluate and track the financial performance of companies driven by ESG (Environmental, Social, Governance) criteria.</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Index Name</th><th>Significance / Methodology</th></tr></thead>
+      <tbody>
+        <tr><td class="td-label">Dow Jones Sustainability Index (DJSI)</td><td>Launched in 1999; assesses the world's largest companies based on long-term ESG criteria. Best-in-class approach.</td></tr>
+        <tr><td class="td-label">FTSE4Good Index Series</td><td>Measures performance of companies demonstrating strong ESG practices. Used to create index-tracking funds.</td></tr>
+        <tr><td class="td-label">MSCI ESG Leaders Indexes</td><td>Targets companies with highest ESG rated performance in each sector of the parent index.</td></tr>
+        <tr><td class="td-label">S&P BSE CARBONEX (India)</td><td>Assesses performance of companies in India regarding their commitment to mitigating risks arising from climate change.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="section-title">3.7 Sustainability Reporting in India</h2>
 
     <h3 class="sub-title">Evolution of Sustainability Reporting in India</h3>
     <div class="table-wrap"><table>
@@ -1076,7 +1162,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       </tbody>
     </table></div>
 
-    <h2 class="section-title">3.6 Integrated Reporting</h2>
+    <h2 class="section-title">3.8 Integrated Reporting</h2>
     <div class="box definition"><div class="box-label">📖 Definition — IIRC (2013)</div>An <strong>Integrated Report</strong> is "a concise communication about how an organisation's strategy, governance, performance, and prospects, in the context of its external environment, lead to the creation, preservation, or erosion of value over the short, medium, and long term." — International Integrated Reporting Council (IIRC), now IFRS Foundation.</div>
 
     <h3 class="sub-title">Six Capitals in Integrated Reporting</h3>
@@ -1102,7 +1188,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       </tbody>
     </table></div>
 
-    <h2 class="section-title">3.7 Challenges in Sustainability Reporting</h2>
+    <h2 class="section-title">3.9 Challenges in Sustainability Reporting</h2>
     <ul class="styled">
       <li><strong>Data quality and availability:</strong> Inconsistent data collection systems, especially in supply chains.</li>
       <li><strong>Greenwashing risk:</strong> Companies selectively disclose positive information, hiding negative impacts.</li>
@@ -1140,8 +1226,20 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
         <tr><td class="td-label">Keith Davis (1973)</td><td>CSR refers to the firm's consideration of, and response to, issues beyond the narrow economic, technical, and legal requirements of the firm.</td></tr>
       </tbody>
     </table></div>
+    
+    <h2 class="section-title">4.2 Corporate Social Responsibility Voluntary Guidelines, 2009</h2>
+    <div class="box highlight"><div class="box-label">⭐ Highly Examinable Topic</div>Issued by the Ministry of Corporate Affairs (MCA), these guidelines were India's first major government step toward structured CSR, forming the foundation for later mandatory laws.</div>
+    <p><strong>The 6 Core Elements of the 2009 Guidelines:</strong></p>
+    <ul class="styled">
+      <li><strong>1. Care for all Stakeholders:</strong> Respecting interests of shareholders, workers, clients, and society.</li>
+      <li><strong>2. Ethical Functioning:</strong> Transparency, accountability, and avoiding bribery/corruption.</li>
+      <li><strong>3. Respect for Workers' Rights and Welfare:</strong> Safe working environment, freedom of association, no child/forced labor.</li>
+      <li><strong>4. Respect for Human Rights:</strong> Ensuring operations do not cause human rights violations.</li>
+      <li><strong>5. Respect for Environment:</strong> Checking pollution, promoting recycling, maximizing resource efficiency.</li>
+      <li><strong>6. Activities for Social and Inclusive Development:</strong> Investing in communities, education, health, and marginalized sections.</li>
+    </ul>
 
-    <h2 class="section-title">4.2 Carroll's CSR Pyramid</h2>
+    <h2 class="section-title">4.3 Carroll's CSR Pyramid</h2>
     <div class="box highlight"><div class="box-label">⭐ Most Important Theory in CSR</div>Carroll's 4-level CSR Pyramid is the single most important CSR theory for exams. Learn all four levels with definitions, examples, and the key message.</div>
 
     <div class="table-wrap"><table>
@@ -1165,7 +1263,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       <div style="margin-top:8px; opacity:0.8; font-size:0.9rem;">Remember Carroll's Pyramid from base to top: ELEP — like an elephant carrying the weight of responsibility!</div>
     </div>
 
-    <h2 class="section-title">4.3 CSR vs Philanthropy vs Corporate Citizenship</h2>
+    <h2 class="section-title">4.4 CSR vs Philanthropy vs Corporate Citizenship</h2>
     <div class="table-wrap"><table>
       <thead><tr><th>Dimension</th><th>Philanthropy</th><th>CSR</th><th>Corporate Citizenship</th></tr></thead>
       <tbody>
@@ -1177,7 +1275,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       </tbody>
     </table></div>
 
-    <h2 class="section-title">4.4 CSR under Companies Act, 2013</h2>
+    <h2 class="section-title">4.5 CSR under Companies Act, 2013</h2>
     <div class="box highlight"><div class="box-label">⭐ Critical Exam Topic</div>India is one of the first countries to make CSR legally mandatory. Section 135 of Companies Act 2013 is the cornerstone of Indian CSR law.</div>
 
     <h3 class="sub-title">Section 135 — Applicability Criteria (2-2-2 Rule)</h3>
@@ -1213,7 +1311,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       </tbody>
     </table></div>
 
-    <h2 class="section-title">4.5 Factors Influencing CSR</h2>
+    <h2 class="section-title">4.6 Factors Influencing CSR</h2>
     <div class="table-wrap"><table>
       <thead><tr><th>Factor</th><th>Explanation</th></tr></thead>
       <tbody>
@@ -1227,7 +1325,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       </tbody>
     </table></div>
 
-    <h2 class="section-title">4.6 Profit Maximisation vs Social Responsibility</h2>
+    <h2 class="section-title">4.7 Profit Maximisation vs Social Responsibility</h2>
 
     <div class="table-wrap"><table>
       <thead><tr><th>Viewpoint</th><th>Argument</th><th>Proponent</th></tr></thead>
@@ -1239,7 +1337,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
       </tbody>
     </table></div>
 
-    <h2 class="section-title">4.7 CSR Audit</h2>
+    <h2 class="section-title">4.8 CSR Audit</h2>
     <div class="box definition"><div class="box-label">📖 Definition</div>A <strong>CSR audit</strong> is a systematic evaluation of a company's CSR activities against its stated CSR policy, Schedule VII activities, Section 135 spending obligations, and social/environmental impact claims.</div>
 
     <p><strong>Objectives of CSR Audit:</strong></p>
@@ -1254,7 +1352,7 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
 
     <p><strong>Indian Context:</strong> The Companies (CSR Policy) Amendment Rules, 2021 introduced stricter monitoring. For CSR projects ≥ ₹1 crore, independent third-party impact assessment is mandatory. The Secretarial Auditor (under Section 204) can cover CSR compliance, and the Annual Report must include CSR disclosures certified by the CFO or CEO.</p>
 
-    <h2 class="section-title">4.8 Corporate Citizenship Beyond Legal Mandate</h2>
+    <h2 class="section-title">4.9 Corporate Citizenship Beyond Legal Mandate</h2>
     <p><strong>Corporate citizenship</strong> extends beyond mandatory CSR to embrace a broader philosophy of the corporation as a responsible member of society with rights, duties, and social obligations analogous to those of individual citizens.</p>
 
     <div class="box example"><div class="box-label">📌 Examples of Corporate Citizenship Beyond Law</div>
@@ -1480,11 +1578,12 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <div class="q-item"><span class="q-mark five">5M</span>Explain ethics in marketing. What are the major ethical issues in advertising?</div>
     <div class="q-item"><span class="q-mark five">5M</span>What is a "right vs right" ethical dilemma? Give an example and explain how to resolve it.</div>
 
-    <h3 class="sub-title">10/15-Mark Questions</h3>
+    <h3 class="sub-title">10/15/18-Mark Questions</h3>
     <div class="q-item"><span class="q-mark ten">10M</span>Explain in detail the seven major theories of ethics. Which theory do you consider most relevant for business? Justify with examples.</div>
     <div class="q-item"><span class="q-mark ten">10M</span>Compare and contrast Utilitarianism and Deontological Ethics. Which is more relevant to corporate decision-making?</div>
     <div class="q-item"><span class="q-mark ten">15M</span>Discuss the ethical issues in Human Resource Management with reference to gender ethics, sexual harassment, and discrimination. Include relevant Indian legal provisions.</div>
     <div class="q-item"><span class="q-mark ten">15M</span>"Ethics is not just about avoiding wrongdoing — it is about actively doing what is right." Critically examine this statement with reference to various theories of ethics and business applications.</div>
+    <div class="q-item"><span class="mark-badge eighteen">18M</span> Explain the various theories of ethics. Illustrate how an ethical dilemma in HR (e.g., sexual harassment) can be analyzed using Deontology and Ethics of Care, keeping the POSH Act in mind.</div>
 
     <h2 class="section-title">Unit 2 — Corporate Governance</h2>
 
@@ -1499,9 +1598,10 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <div class="q-item"><span class="q-mark five">5M</span>What is a whistleblower policy? Explain its key components and Indian legal requirements.</div>
     <div class="q-item"><span class="q-mark five">5M</span>Explain the Kumar Mangalam Birla Committee recommendations on corporate governance.</div>
 
-    <h3 class="sub-title">10/15-Mark Questions</h3>
+    <h3 class="sub-title">10/15/18-Mark Questions</h3>
     <div class="q-item"><span class="q-mark ten">10M</span>Critically examine the development of corporate governance in India. How does Indian governance compare with international standards (Cadbury/OECD)?</div>
     <div class="q-item"><span class="q-mark ten">15M</span>Explain the need, importance, and mechanisms of corporate governance. Discuss the role of SEBI in improving corporate governance standards in India.</div>
+    <div class="q-item"><span class="mark-badge eighteen">18M</span> Discuss the need and importance of Corporate Governance. Critically evaluate the role of the Board of Directors and the effectiveness of the Whistleblower mechanism in India.</div>
 
     <h2 class="section-title">Unit 3 — Sustainable Development</h2>
 
@@ -1510,15 +1610,17 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <div class="q-item"><span class="q-mark">2M</span>What is Triple Bottom Line? Who coined this term?</div>
     <div class="q-item"><span class="q-mark">2M</span>What is BRSR? Who mandated it in India?</div>
     <div class="q-item"><span class="q-mark">2M</span>Name the 10 principles of the UN Global Compact.</div>
+    <div class="q-item"><span class="q-mark">2M</span>What are Sustainability Indices? Give two examples.</div>
 
     <h3 class="sub-title">5-Mark Questions</h3>
     <div class="q-item"><span class="q-mark five">5M</span>Explain the concept of Triple Bottom Line with examples.</div>
     <div class="q-item"><span class="q-mark five">5M</span>What is GRI? Explain its structure and importance for sustainability reporting.</div>
     <div class="q-item"><span class="q-mark five">5M</span>Distinguish between integrated reporting and sustainability reporting.</div>
 
-    <h3 class="sub-title">10/15-Mark Questions</h3>
+    <h3 class="sub-title">10/15/18-Mark Questions</h3>
     <div class="q-item"><span class="q-mark ten">10M</span>Discuss the role of business in sustainable development. How can corporations align with the UN SDGs?</div>
     <div class="q-item"><span class="q-mark ten">15M</span>Critically examine sustainability reporting in India. Discuss the evolution from BRR to BRSR and the challenges companies face in sustainability reporting.</div>
+    <div class="q-item"><span class="mark-badge eighteen">18M</span> "Sustainability reporting has evolved from voluntary disclosures to mandatory compliance." Discuss the government's role in this transition in India, detailing the BRSR framework and its connection to the GRI.</div>
 
     <h2 class="section-title">Unit 4 — CSR</h2>
 
@@ -1532,11 +1634,13 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <div class="q-item"><span class="q-mark five">5M</span>Explain Carroll's CSR Pyramid. Apply it to a real Indian company.</div>
     <div class="q-item"><span class="q-mark five">5M</span>What are the key provisions of Section 135 of the Companies Act, 2013 on CSR?</div>
     <div class="q-item"><span class="q-mark five">5M</span>Distinguish between CSR and philanthropy with examples.</div>
+    <div class="q-item"><span class="q-mark five">5M</span>Enumerate the 6 core elements of the CSR Voluntary Guidelines, 2009.</div>
 
-    <h3 class="sub-title">10/15-Mark Questions</h3>
+    <h3 class="sub-title">10/15/18-Mark Questions</h3>
     <div class="q-item"><span class="q-mark ten">10M</span>"Profit maximisation and social responsibility are not mutually exclusive." Examine this statement critically with reference to CSR theories and Indian examples.</div>
     <div class="q-item"><span class="q-mark ten">15M</span>Explain in detail the CSR provisions under the Companies Act 2013. Include applicability, spending obligation, committee, Schedule VII activities, reporting, and penalties.</div>
     <div class="q-item"><span class="q-mark ten">15M</span>Write a detailed note on the concept of corporate social responsibility in India. Discuss its evolution, legal framework, and the challenges in effective CSR implementation.</div>
+    <div class="q-item"><span class="mark-badge eighteen">18M</span> Critically examine the provisions of CSR under Section 135 of the Companies Act, 2013. Discuss the importance of a CSR Audit and argue whether CSR contradicts the principle of profit maximization.</div>
   </div>
 </div>
 
@@ -1548,6 +1652,8 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
   <div class="content-area">
     <h1 class="page-title">Answer Writing Studio</h1>
     <div class="page-subtitle">Templates, structures, and keywords for top-scoring answers</div>
+    
+    <div class="box critical"><div class="box-label">⚠️ The 18-Mark Challenge</div>An 18-mark question cannot be answered with just points. The examiner is looking for length (5-7 pages), depth, academic definitions, legal frameworks, and critical analysis.</div>
 
     <div class="answer-template">
       <div class="at-header">📝 Template: 2-Mark Answer (5–6 lines)</div>
@@ -1592,6 +1698,40 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
         <div class="at-section"><strong>Challenges / Criticisms Section</strong>Critical assessment — what doesn't work and why? Gaps in law/theory.</div>
         <div class="at-section"><strong>Recommendations or Future Directions</strong>Shows higher-order thinking; earns distinction-level marks.</div>
         <div class="at-section"><strong>Conclusion</strong>Balanced, well-rounded closing paragraph. Avoid clichés. State your well-reasoned position.</div>
+      </div>
+    </div>
+    
+    <div class="answer-template">
+      <div class="at-header">📝 The Ultimate 18-Mark Answer Template</div>
+      <div class="at-body">
+        <div class="at-section">
+          <strong>1. Introduction (1 Page)</strong>
+          Start with a strong academic definition (e.g., Brundtland, Cadbury, WBCSD). Provide historical context. Explicitly outline what your answer will cover ("This answer will analyze the framework, legal provisions, and present two case studies...").
+        </div>
+        <div class="at-section">
+          <strong>2. Theoretical Framework / Diagram (1 Page)</strong>
+          Explain the underlying theory. Draw a diagram! (e.g., Carroll's CSR Pyramid, The 3 Ps of TBL, The 6 Capitals of IR). Visuals secure massive marks in 18-mark questions.
+        </div>
+        <div class="at-section">
+          <strong>3. Legal / Regulatory Provisions (1.5 Pages)</strong>
+          Quote the law. 
+          <em>Governance:</em> SEBI LODR, Companies Act Sec 149/177. 
+          <em>CSR:</em> Section 135, Schedule VII, 2009 Voluntary Guidelines. 
+          <em>Sustainability:</em> NGRBC, BRSR mandate.
+        </div>
+        <div class="at-section">
+          <strong>4. Corporate Examples / Case Studies (1 Page)</strong>
+          Use real-world Indian examples. Compare a success vs failure.
+          (e.g., Infosys/Tata for good governance vs. Satyam/Enron for failures).
+        </div>
+        <div class="at-section">
+          <strong>5. Critical Evaluation / Challenges (1 Page)</strong>
+          Analyze the flaws. Why is the law failing? Discuss "Greenwashing", lack of data standardization, or "tick-box compliance" mindsets. This shows higher-order analytical thinking.
+        </div>
+        <div class="at-section">
+          <strong>6. Conclusion (Half Page)</strong>
+          Synthesize your main points. Provide a forward-looking statement about the future of corporate ethics in the globalized digital economy.
+        </div>
       </div>
     </div>
 
@@ -1921,13 +2061,29 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
 </div><!-- end #main -->
 
 <script>
-// ─── NAVIGATION ───
+// ─── NAVIGATION & MOBILE SIDEBAR ───
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  event.currentTarget.classList.add('active');
+  
+  if (event) {
+    let target = event.currentTarget;
+    if(target.classList.contains('nav-item')) {
+      target.classList.add('active');
+    }
+  }
+  
   window.scrollTo(0,0);
+  
+  // Close sidebar on mobile after clicking
+  if(window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
 }
 
 // ─── ACCORDION ───
@@ -2005,7 +2161,7 @@ function revealAnswer(btn, qi) {
   btn.style.display = 'none';
 }
 
-buildMock();
+window.onload = buildMock;
 </script>
 </body>
 </html>
