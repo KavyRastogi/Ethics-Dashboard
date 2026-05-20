@@ -363,25 +363,26 @@ tbody td { padding:11px 14px; border-bottom:1px solid var(--mist); vertical-alig
 ul.styled { list-style:none; padding:0; }
 ul.styled li { padding:6px 0 6px 20px; position:relative; font-size:0.93rem; border-bottom:1px solid var(--mist); }
 ul.styled li::before { content:'▸'; position:absolute; left:0; color:var(--gold); font-size:0.8rem; top:8px; }
-
-ol.styled { padding-left:20px; }
-ol.styled li { padding:5px 0; font-size:0.93rem; }
-
-p { margin-bottom:12px; }
-strong { color:var(--navy); }
-
-hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
-
-.two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-@media(max-width:700px){ .two-col { grid-template-columns:1fr; } }
-
-
-/* answer template */
-.answer-template { background:var(--paper); border:1px solid var(--mist); border-radius:10px; overflow:hidden; margin:20px 0; }
-.at-header { background:var(--navy); color:var(--gold-light); padding:12px 20px; font-weight:700; font-size:0.9rem; }
-.at-body { padding:20px; }
-.at-section { margin:12px 0; padding:10px 14px; border-radius:6px; background:rgba(26,39,68,0.04); border-left:3px solid var(--navy); }
+/* at-section strong { display:block; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin-bottom:4px; } */
 .at-section strong { display:block; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin-bottom:4px; }
+
+/* ─── FOOTER ─── */
+.site-footer {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 20px;
+  border-top: 2px solid var(--mist);
+  color: var(--slate);
+  font-size: 0.85rem;
+  background-color: var(--paper);
+}
+.site-footer p {
+  margin-bottom: 5px;
+}
+.site-footer .copyright {
+  font-weight: 700;
+  color: var(--navy);
+}
 
 /* ─── RESPONSIVE DESIGN (MOBILE FRIENDLY) ─── */
 @media (max-width: 900px) {
@@ -2057,6 +2058,14 @@ hr.divider { border:none; border-top:2px solid var(--mist); margin:32px 0; }
     <div id="mock-questions"></div>
   </div>
 </div>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <p class="copyright">&copy; Kavy Rastogi. All Rights Reserved.</p>
+  <p><strong>Disclaimer:</strong> The content provided on this portal is strictly for educational and university exam preparation purposes only. It does not constitute professional, legal, or financial advice.</p>
+</footer>
 
 </div><!-- end #main -->
 
